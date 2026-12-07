@@ -1,0 +1,45 @@
+StickerMaker AI *{box-sizing:border-box} body{margin:0;background:#100d1b;color:white;font-family:Arial,sans-serif;padding:20px} header{display:flex;align-items:center;gap:12px;margin-bottom:30px} .logo{background:linear-gradient(135deg,#a855f7,#6d28d9);padding:13px;border-radius:15px;font-size:25px} h1{font-size:23px;margin:0} h1 span{color:#c084fc} header p{margin:4px 0;color:#aaa;font-size:12px} .hero{margin-bottom:25px} .hero h2{font-size:29px;line-height:1.2} .hero h2 span{color:#c084fc} .muted{color:#aaa;font-size:14px} .card{background:#1d182b;border:1px solid #39304e;border-radius:18px;padding:18px;margin-bottom:17px} .card h3{margin:0 0 15px;font-size:17px} .upload{display:block;text-align:center;border:2px dashed #8054bd;border-radius:15px;padding:27px 10px;cursor:pointer;background:#251b38} .upload b{display:block;font-size:16px;margin:9px} .upload small{color:#aaa} input[type=file]{display:none} .preview{width:100%;max-height:350px;object-fit:contain;margin-top:15px;border-radius:12px;background:#090710} input[type=text]{width:100%;padding:14px;border-radius:10px;border:1px solid #514269;background:#110d1c;color:white;font-size:16px} button{border:0;border-radius:11px;padding:14px;font-weight:bold;cursor:pointer} .primary{width:100%;background:linear-gradient(100deg,#9333ea,#6d28d9);color:white;font-size:16px} .secondary{background:#332747;color:white;width:100%;margin-top:10px} audio{width:100%;margin-top:15px} .status{color:#c4a5fd;text-align:center;font-size:13px} footer{text-align:center;color:#777;font-size:12px;padding:20px} 
+
+✦
+
+StickerMaker AI
+
+Tu creatividad, en stickers
+
+CREA · PERSONALIZA · COMPARTE
+
+Convierte tus momentos
+en stickers únicos. 
+
+Comienza con una foto o un video de tu galería.
+
+① Selecciona tu contenido 
+
+＋
+
+Elegir foto o video Selecciona un archivo de tu teléfono 
+
+② Personaliza tu sticker 
+
+Texto que acompañará tu sticker.
+
+③ Añade sonido 
+
+♫
+
+Seleccionar audio MP3, WAV o M4A 
+
+④ Tu creación Descargar sticker PNG Guardar video original 
+
+Tus archivos se procesan en tu dispositivo.
+
+StickerMaker AI · Primera versión const media=document.getElementById('media'); const sound=document.getElementById('sound'); const area=document.getElementById('previewArea'); const audioArea=document.getElementById('audioArea'); const status=document.getElementById('status'); let mediaFile=null; let mediaUrl=null; let audioUrl=null; 
+
+media.onchange=()=>{ const file=media.files[0];if(!file)return; mediaFile=file; if(mediaUrl)URL.revokeObjectURL(mediaUrl); mediaUrl=URL.createObjectURL(file); area.innerHTML=''; const el=document.createElement(file.type.startsWith('video/')?'video':'img'); el.src=mediaUrl;el.className='preview'; if(el.tagName==='VIDEO'){el.controls=true;el.playsInline=true} area.appendChild(el); status.textContent='Archivo seleccionado correctamente.'; };
+
+sound.onchange=()=>{ const file=sound.files[0];if(!file)return; if(audioUrl)URL.revokeObjectURL(audioUrl); audioUrl=URL.createObjectURL(file); audioArea.innerHTML=''; const player=document.createElement('audio'); player.controls=true;player.src=audioUrl; audioArea.appendChild(player); status.textContent='Audio cargado correctamente.'; };
+
+document.getElementById('export').onclick=()=>{ if(!mediaFile){status.textContent='Primero selecciona una foto.';return} if(!mediaFile.type.startsWith('image/')){ status.textContent='La exportación PNG está disponible para fotografías. El video original se puede guardar aparte.'; return; } const img=new Image(); img.onload=()=>{ const c=document.getElementById('canvas'),ctx=c.getContext('2d'); ctx.clearRect(0,0,512,512); const scale=Math.min(512/img.width,512/img.height); const w=img.widthscale,h=img.heightscale; ctx.drawImage(img,(512-w)/2,(512-h)/2,w,h); const caption=document.getElementById('caption').value; if(caption){ ctx.font='bold 34px Arial';ctx.textAlign='center'; ctx.lineWidth=5;ctx.strokeStyle='#24143a'; ctx.strokeText(caption,256,475,480); ctx.fillStyle='white';ctx.fillText(caption,256,475,480); } const link=document.createElement('a'); link.download='mi-sticker.png';link.href=c.toDataURL('image/png');link.click(); status.textContent='¡Sticker PNG descargado!'; }; img.src=mediaUrl; };
+
+document.getElementById('saveVideo').onclick=()=>{ if(!mediaFile||!mediaFile.type.startsWith('video/')){ status.textContent='Selecciona primero un video.';return; } const a=document.createElement('a'); a.href=mediaUrl;a.download='mi-video-sticker.mp4';a.click(); status.textContent='Descargando el video original.'; }; 
+
