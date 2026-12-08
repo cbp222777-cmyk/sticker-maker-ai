@@ -2,412 +2,190 @@
 <html lang="es">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="theme-color" content="#130d24">
-<title>StickerMaker AI</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#100d1b">
+<title>StickerMaker AI — Editor</title>
 <style>
+:root{color-scheme:dark;--bg:#100d1b;--panel:#1d182b;--line:#39304e;--purple:#8539d6;--light:#c084fc;--muted:#aaa}
 *{box-sizing:border-box}
-body{margin:0;padding:22px;background:#100d1b;color:white;font-family:Arial,sans-serif}
-header{display:flex;align-items:center;gap:12px;margin-bottom:30px}
-.logo{background:#8539d6;padding:13px;border-radius:14px;font-size:25px}
-h1{font-size:23px;margin:0}
-h1 span,.hero h2 span{color:#c084fc}
-small,.muted{color:#aaa}
-.hero{margin-bottom:25px}
-.hero h2{font-size:30px;line-height:1.2}
-.card{background:#1d182b;border:1px solid #39304e;border-radius:18px;padding:18px;margin-bottom:17px}
-.card h3{margin-top:0}
-.upload{display:block;text-align:center;border:2px dashed #8054bd;border-radius:15px;padding:25px;cursor:pointer;background:#251b38}
-.upload strong{display:block;margin:10px}
-input[type=file]{display:none}
-input[type=text]{width:100%;padding:14px;border-radius:10px;background:#110d1c;border:1px solid #514269;color:white;font-size:16px}
-.preview{width:100%;max-height:350px;object-fit:contain;margin-top:15px;border-radius:12px}
-audio{width:100%;margin-top:15px}
-button{width:100%;padding:15px;border:0;border-radius:12px;font-weight:bold;margin-top:10px;cursor:pointer}
-.primary{background:#8539d6;color:white}
-.secondary{background:#332747;color:white}
-button:disabled{opacity:.5;cursor:not-allowed}
-.status{text-align:center;color:#c4a5fd;font-size:13px;line-height:1.5}
-footer{text-align:center;color:#888;padding:20px}
-.note{font-size:12px;color:#aaa;line-height:1.5}
+body{margin:0;background:var(--bg);color:#fff;font-family:Arial,sans-serif;padding:16px 16px 30px}
+header{display:flex;align-items:center;gap:12px;max-width:900px;margin:0 auto 18px}
+.logo{background:var(--purple);padding:11px 13px;border-radius:13px;font-size:24px}
+h1{font-size:21px;margin:0}h1 span{color:var(--light)}small,.muted{color:var(--muted)}
+main{max-width:900px;margin:auto}
+.hero{margin:8px 0 18px}.hero p{margin:6px 0}.hero h2{font-size:26px;line-height:1.15;margin:8px 0}.hero h2 span{color:var(--light)}
+.layout{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(280px,.9fr);gap:15px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:17px;padding:16px;margin-bottom:14px;min-width:0}
+.card h3{font-size:16px;margin:0 0 13px}
+.upload{display:block;text-align:center;border:2px dashed #8054bd;border-radius:14px;padding:18px;cursor:pointer;background:#251b38}
+.upload strong{display:block;margin:7px}.upload input{display:none}
+.preview-wrap{display:flex;justify-content:center;align-items:center;margin-top:14px}
+canvas{display:block;width:min(100%,420px);aspect-ratio:1;background:#090711;border:1px solid #514269;border-radius:12px;touch-action:none}
+.hint{font-size:12px;color:#aaa;text-align:center;margin:8px 0 0}
+.field{margin:12px 0}.field label{display:block;font-size:13px;color:#d7cce7;margin-bottom:7px}
+input[type=text],select{width:100%;padding:12px;border-radius:10px;background:#110d1c;border:1px solid #514269;color:white;font-size:15px}
+input[type=range]{width:100%;accent-color:#b77aff}
+.range-row{display:grid;grid-template-columns:1fr auto;gap:10px;align-items:center;font-size:12px;color:#cfc4df}
+.actions{display:grid;grid-template-columns:1fr 1fr;gap:9px}
+button{padding:13px 10px;border:0;border-radius:11px;font-weight:bold;cursor:pointer;color:white;background:#332747}
+button.primary{background:var(--purple)}button:disabled{opacity:.45;cursor:not-allowed}
+button:active{transform:scale(.99)}
+.pillrow{display:flex;gap:8px;flex-wrap:wrap}.pill{padding:9px 12px;border:1px solid #514269;border-radius:999px;background:#211a30;font-size:13px;cursor:pointer}.pill.active{background:#573080;border-color:#b77aff}
+.status{color:#d7b8ff;font-size:13px;text-align:center;line-height:1.4;min-height:18px;margin:12px 0 0}
+audio{width:100%;margin-top:10px}
+.note{font-size:12px;line-height:1.5;color:#aaa}
+.hidden{display:none!important}
+footer{text-align:center;color:#777;font-size:12px;padding:12px}
+@media(max-width:700px){body{padding:13px}.layout{grid-template-columns:1fr}.hero h2{font-size:24px}.editor-card{order:-1}}
 </style>
 </head>
 <body>
-
-<header>
-<div class="logo">✦</div>
+<header><div class="logo">✦</div><div><h1>StickerMaker <span>AI</span></h1><small>Tu creatividad, en stickers</small></div></header>
+<main>
+<section class="hero"><p class="muted">CREA · RECORTA · PERSONALIZA</p><h2>Tu editor de stickers<br><span>en un solo lugar.</span></h2><p class="muted">Elige una foto o video y edítalo desde tu teléfono.</p></section>
+<div class="layout">
 <div>
-<h1>StickerMaker <span>AI</span></h1>
-<small>Tu creatividad, en stickers</small>
+<section class="card">
+<h3>① Añade una foto o video</h3>
+<label class="upload" for="media"><div style="font-size:30px">＋</div><strong>Elegir foto o video</strong><small>JPG, PNG, MP4, MOV y formatos compatibles</small><input id="media" type="file" accept="image/*,video/*"></label>
+<p class="hint">Arrastra la imagen dentro del cuadro para centrarla. Usa zoom para ajustar.</p>
+</section>
+<section class="card editor-card">
+<h3>② Recorte cuadrado</h3>
+<div class="preview-wrap"><canvas id="stage" width="512" height="512" aria-label="Vista previa del recorte"></canvas></div>
+<div class="field"><div class="range-row"><label for="zoom">Zoom</label><span id="zoomValue">1.0×</span></div><input id="zoom" type="range" min="1" max="3" step=".01" value="1"></div>
+<div class="pillrow"><button class="pill active" id="fitBtn" type="button">Ajustar</button><button class="pill" id="fillBtn" type="button">Llenar cuadro</button><button class="pill" id="resetBtn" type="button">Centrar</button></div>
+</section>
+<section class="card">
+<h3>③ Texto del sticker</h3>
+<div class="field"><label for="caption">Texto (opcional)</label><input id="caption" type="text" maxlength="40" placeholder="Escribe algo divertido..."></div>
+<div class="field"><label for="textSize">Tamaño del texto</label><input id="textSize" type="range" min="18" max="54" value="32"></div>
+</section>
 </div>
-</header>
-
-<section class="hero">
-<p class="muted">CREA · PERSONALIZA · COMPARTE</p>
-<h2>Convierte tus momentos<br><span>en stickers únicos.</span></h2>
-<p class="muted">Crea desde tus fotos y videos.</p>
+<div>
+<section class="card" id="videoTools">
+<h3>④ Recortar video</h3>
+<p class="note">Si seleccionas un video, el audio original se conserva y permanece sincronizado al exportar.</p>
+<div class="field"><div class="range-row"><label for="start">Desde</label><span id="startValue">0.0 s</span></div><input id="start" type="range" min="0" max="1" step=".1" value="0"></div>
+<div class="field"><div class="range-row"><label for="end">Hasta</label><span id="endValue">0.0 s</span></div><input id="end" type="range" min="0" max="1" step=".1" value="1"></div>
+<div class="actions"><button id="playBtn" type="button">▶ Reproducir</button><button id="pauseBtn" type="button">Ⅱ Pausar</button></div>
+<p class="hint">Selecciona el inicio y el final del fragmento que quieres guardar.</p>
 </section>
-
 <section class="card">
-<h3>① Selecciona tu contenido</h3>
-<label class="upload" for="media">
-<div style="font-size:35px">＋</div>
-<strong>Elegir foto o video</strong>
-<small>Desde la galería de tu teléfono</small>
-</label>
-<input id="media" type="file" accept="image/*,video/*">
-<div id="previewArea"></div>
-</section>
-
-<section class="card">
-<h3>② Personaliza tu sticker</h3>
-<input id="caption" type="text" maxlength="40" placeholder="Escribe algo divertido...">
-</section>
-
-<section class="card">
-<h3>③ Añade sonido</h3>
-<label class="upload" for="sound">
-<div style="font-size:30px">♫</div>
-<strong>Seleccionar audio</strong>
-<small>MP3, WAV o M4A</small>
-</label>
-<input id="sound" type="file" accept="audio/*">
+<h3>⑤ Audio adicional (opcional)</h3>
+<label class="upload" for="sound"><div style="font-size:25px">♫</div><strong>Añadir otra pista de audio</strong><small>MP3, WAV o M4A</small><input id="sound" type="file" accept="audio/*"></label>
 <div id="audioArea"></div>
+<p class="note">El audio del video se mantiene. Si agregas una pista, se mezclará durante la exportación cuando el navegador lo permita.</p>
 </section>
-
 <section class="card">
-<h3>④ Exportar tu creación</h3>
-<button class="primary" id="export">Descargar sticker PNG</button>
-<button class="primary" id="animated">Crear sticker animado</button>
-<button class="secondary" id="saveVideo">Guardar video original</button>
-<p class="note">El sticker animado se descarga como video WebM. Si seleccionas música, se incorporará a la exportación.</p>
-<p class="status" id="status">Tus archivos permanecen en tu dispositivo.</p>
+<h3>⑥ Exportar creación</h3>
+<div class="actions"><button class="primary" id="exportPng" type="button">Descargar PNG</button><button id="exportVideo" type="button">Exportar video</button></div>
+<p class="note">PNG: imagen cuadrada con texto. Video: fragmento recortado en formato WebM con audio cuando el navegador lo admite. La compatibilidad depende del navegador del teléfono.</p>
+<p class="status" id="status" role="status">Tus archivos se procesan localmente en este dispositivo.</p>
 </section>
-
-<canvas id="canvas" width="512" height="512" hidden></canvas>
-
-<footer>StickerMaker AI · Versión mejorada</footer>
-
+</div>
+</div>
+<video id="sourceVideo" playsinline class="hidden"></video>
+<canvas id="exportCanvas" width="512" height="512" class="hidden"></canvas>
+<footer>StickerMaker AI · Editor inicial</footer>
+</main>
 <script>
-const media=document.getElementById('media');
-const sound=document.getElementById('sound');
-const area=document.getElementById('previewArea');
-const audioArea=document.getElementById('audioArea');
-const status=document.getElementById('status');
-const canvas=document.getElementById('canvas');
-const ctx=canvas.getContext('2d');
-
-let mediaFile=null;
-let mediaUrl=null;
-let audioUrl=null;
-let audioPlayer=null;
-let audioFile=null;
-
-function message(text){
- status.textContent=text;
-}
-
-media.onchange=()=>{
- const file=media.files[0];
+const $=id=>document.getElementById(id);
+const media=$('media'), sound=$('sound'), stage=$('stage'), ctx=stage.getContext('2d');
+const video=$('sourceVideo'), status=$('status');
+let file=null, objectUrl=null, kind='', image=null, audioUrl=null, externalAudio=null;
+let zoom=1, fitScale=1, offsetX=0, offsetY=0, dragging=false, lastX=0, lastY=0, duration=0;
+const say=t=>status.textContent=t;
+function sourceSize(){return kind==='video'?{w:video.videoWidth||512,h:video.videoHeight||512}:{w:image?.naturalWidth||512,h:image?.naturalHeight||512};}
+function draw(){
+ ctx.clearRect(0,0,512,512);ctx.fillStyle='#090711';ctx.fillRect(0,0,512,512);
  if(!file)return;
-
- mediaFile=file;
- if(mediaUrl)URL.revokeObjectURL(mediaUrl);
- mediaUrl=URL.createObjectURL(file);
-
- area.innerHTML='';
-
- const el=document.createElement(
-  file.type.startsWith('video/')?'video':'img'
- );
-
- el.src=mediaUrl;
- el.className='preview';
-
- if(el.tagName==='VIDEO'){
-  el.controls=true;
-  el.playsInline=true;
-  el.preload='metadata';
- }
-
- area.appendChild(el);
- message('Contenido seleccionado correctamente.');
-};
-
-sound.onchange=()=>{
- const file=sound.files[0];
- if(!file)return;
-
- audioFile=file;
-
- if(audioUrl)URL.revokeObjectURL(audioUrl);
- audioUrl=URL.createObjectURL(file);
-
- audioArea.innerHTML='';
-
- audioPlayer=document.createElement('audio');
- audioPlayer.controls=true;
- audioPlayer.src=audioUrl;
- audioArea.appendChild(audioPlayer);
-
- message('Audio cargado correctamente.');
-};
-
-function drawSticker(source){
- ctx.clearRect(0,0,512,512);
-
- const width=source.videoWidth||source.naturalWidth;
- const height=source.videoHeight||source.naturalHeight;
-
- if(!width||!height)return;
-
- const scale=Math.min(512/width,512/height);
- const w=width*scale;
- const h=height*scale;
-
- ctx.drawImage(
-  source,
-  (512-w)/2,
-  (512-h)/2,
-  w,
-  h
- );
-
- const caption=document.getElementById('caption').value.trim();
-
- if(caption){
-  ctx.font='bold 32px Arial';
-  ctx.textAlign='center';
-  ctx.lineWidth=6;
-  ctx.lineJoin='round';
-  ctx.strokeStyle='#24143a';
-  ctx.strokeText(caption,256,475,480);
-  ctx.fillStyle='white';
-  ctx.fillText(caption,256,475,480);
- }
+ const {w,h}=sourceSize();if(!w||!h)return;
+ const scale=fitScale*zoom, dw=w*scale,dh=h*scale;
+ const x=(512-dw)/2+offsetX,y=(512-dh)/2+offsetY;
+ const src=kind==='video'?video:image;
+ try{ctx.save();ctx.beginPath();ctx.rect(0,0,512,512);ctx.clip();ctx.drawImage(src,x,y,dw,dh);ctx.restore();}catch(e){}
+ const caption=$('caption').value.trim();
+ if(caption){const size=+$('textSize').value;ctx.font=`bold ${size}px Arial`;ctx.textAlign='center';ctx.lineJoin='round';ctx.lineWidth=5;ctx.strokeStyle='#24143a';ctx.strokeText(caption,256,475,480);ctx.fillStyle='white';ctx.fillText(caption,256,475,480);}
 }
-
-document.getElementById('export').onclick=()=>{
- if(!mediaFile){
-  message('Primero selecciona una fotografía.');
-  return;
+function setFit(fill=false){
+ const {w,h}=sourceSize();if(!w||!h)return;
+ fitScale=(fill?Math.max:Math.min)(512/w,512/h);zoom=1;offsetX=0;offsetY=0;$('zoom').value=1;$('zoomValue').textContent='1.0×';draw();
+}
+media.addEventListener('change',()=>{
+ const f=media.files?.[0];if(!f)return;
+ if(objectUrl)URL.revokeObjectURL(objectUrl);file=f;objectUrl=URL.createObjectURL(f);image=null;
+ kind=f.type.startsWith('video/')?'video':'image';
+ if(kind==='video'){
+  video.pause();video.src=objectUrl;video.muted=false;video.load();
+  video.onloadedmetadata=()=>{duration=video.duration||0;$('start').max=duration;$('end').max=duration;$('end').value=duration;$('start').value=0;$('startValue').textContent='0.0 s';$('endValue').textContent=duration.toFixed(1)+' s';setFit();say('Video cargado. El audio original se conservará al exportar.');};
+  $('videoTools').classList.remove('hidden');
+ }else{
+  video.pause();video.removeAttribute('src');video.load();duration=0;
+  const img=new Image();img.onload=()=>{image=img;setFit();say('Foto cargada. Ajusta el encuadre con el dedo.');};img.src=objectUrl;
+  $('videoTools').classList.add('hidden');
  }
-
- if(!mediaFile.type.startsWith('image/')){
-  message('Para PNG debes seleccionar una fotografía.');
-  return;
- }
-
- const img=new Image();
-
- img.onload=()=>{
-  drawSticker(img);
-
-  canvas.toBlob(blob=>{
-   if(!blob){
-    message('No se pudo crear el sticker.');
-    return;
-   }
-
-   const url=URL.createObjectURL(blob);
-   const link=document.createElement('a');
-   link.download='mi-sticker.png';
-   link.href=url;
-   link.click();
-
-   setTimeout(()=>URL.revokeObjectURL(url),3000);
-   message('¡Sticker PNG descargado!');
-  },'image/png');
- };
-
- img.onerror=()=>message('No se pudo abrir la fotografía.');
- img.src=mediaUrl;
+});
+$('zoom').addEventListener('input',e=>{zoom=+e.target.value;$('zoomValue').textContent=zoom.toFixed(1)+'×';draw();});
+$('caption').addEventListener('input',draw);$('textSize').addEventListener('input',draw);
+$('fitBtn').onclick=()=>setFit(false);$('fillBtn').onclick=()=>setFit(true);
+$('resetBtn').onclick=()=>{zoom=1;offsetX=offsetY=0;$('zoom').value=1;$('zoomValue').textContent='1.0×';draw();};
+stage.addEventListener('pointerdown',e=>{if(!file)return;dragging=true;stage.setPointerCapture(e.pointerId);lastX=e.offsetX;lastY=e.offsetY;});
+stage.addEventListener('pointermove',e=>{if(!dragging)return;const rect=stage.getBoundingClientRect();offsetX+=(e.offsetX-lastX)*512/rect.width;offsetY+=(e.offsetY-lastY)*512/rect.height;lastX=e.offsetX;lastY=e.offsetY;draw();});
+stage.addEventListener('pointerup',()=>dragging=false);stage.addEventListener('pointercancel',()=>dragging=false);
+$('start').addEventListener('input',()=>{let s=+$('start').value,e=+$('end').value;if(s>=e){s=Math.max(0,e-.1);$('start').value=s;}$('startValue').textContent=s.toFixed(1)+' s';if(kind==='video')video.currentTime=s;});
+$('end').addEventListener('input',()=>{let e=+$('end').value,s=+$('start').value;if(e<=s){e=Math.min(duration,s+.1);$('end').value=e;}$('endValue').textContent=e.toFixed(1)+' s';});
+$('playBtn').onclick=async()=>{if(kind!=='video')return say('Primero selecciona un video.');const s=+$('start').value;video.currentTime=s;try{await video.play();}catch(e){say('No se pudo reproducir el video. Toca reproducir nuevamente.');}};
+$('pauseBtn').onclick=()=>video.pause();
+video.addEventListener('timeupdate',()=>{if(kind==='video'&&video.currentTime>=+$('end').value){video.pause();video.currentTime=+$('start').value;}draw();});
+sound.addEventListener('change',()=>{
+ const f=sound.files?.[0];if(!f)return;if(audioUrl)URL.revokeObjectURL(audioUrl);
+ audioUrl=URL.createObjectURL(f);if(externalAudio){externalAudio.pause();externalAudio.remove();}
+ externalAudio=new Audio(audioUrl);externalAudio.controls=true;externalAudio.preload='auto';
+ $('audioArea').replaceChildren(externalAudio);say('Pista adicional cargada.');
+});
+$('exportPng').onclick=()=>{
+ if(!file)return say('Primero selecciona una foto o video.');
+ if(kind==='video'&&!video.videoWidth)return say('Espera a que el video termine de cargar.');
+ draw();const c=$('exportCanvas'),cctx=c.getContext('2d');cctx.clearRect(0,0,512,512);cctx.drawImage(stage,0,0);
+ c.toBlob(blob=>{if(!blob)return say('No se pudo crear el PNG.');download(blob,'mi-sticker.png');say('¡Sticker PNG descargado!');},'image/png');
 };
-
-document.getElementById('animated').onclick=async()=>{
- if(!mediaFile||!mediaFile.type.startsWith('video/')){
-  message('Selecciona primero un video para crear un sticker animado.');
-  return;
- }
-
- if(!window.MediaRecorder||!canvas.captureStream){
-  message('Tu navegador no permite exportar animaciones. Prueba con otro navegador actualizado.');
-  return;
- }
-
- const video=document.createElement('video');
- video.src=mediaUrl;
- video.muted=true;
- video.playsInline=true;
- video.preload='auto';
-
- const button=document.getElementById('animated');
- button.disabled=true;
-
- let audioContext=null;
- let recorder=null;
- let stream=null;
-
+function download(blob,name){const u=URL.createObjectURL(blob),a=document.createElement('a');a.href=u;a.download=name;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),3000);}
+$('exportVideo').onclick=async()=>{
+ if(kind!=='video'||!file)return say('Selecciona primero un video.');
+ if(!window.MediaRecorder||!stage.captureStream||!video.captureStream)return say('Este navegador no permite exportar video con audio. Prueba con Chrome actualizado.');
+ const start=+$('start').value,end=+$('end').value;if(end<=start)return say('El final debe ser posterior al inicio.');
  try{
-  await new Promise((resolve,reject)=>{
-   video.onloadedmetadata=resolve;
-   video.onerror=()=>reject(new Error('No se pudo cargar el video.'));
-   video.load();
-  });
-
-  if(!video.videoWidth||!video.videoHeight){
-   throw new Error('El video no tiene dimensiones válidas.');
-  }
-
-  stream=canvas.captureStream(30);
-
-  // Incorporar música seleccionada, si existe.
-  if(audioFile){
-   const AudioContextClass=window.AudioContext||window.webkitAudioContext;
-
-   if(!AudioContextClass){
-    throw new Error('Este navegador no permite mezclar audio.');
-   }
-
-   audioContext=new AudioContextClass();
-
-   const audioElement=new Audio(audioUrl);
-   audioElement.loop=false;
-
-   const source=audioContext.createMediaElementSource(audioElement);
-   const destination=audioContext.createMediaStreamDestination();
-
-   source.connect(destination);
-   source.connect(audioContext.destination);
-
-   destination.stream.getAudioTracks().forEach(track=>{
-    stream.addTrack(track);
-   });
-
-   await audioContext.resume();
-
-   window.stickerAudio=audioElement;
-   window.stickerAudio.play().catch(()=>{});
-  }
-
-  const types=[
-   'video/webm;codecs=vp9',
-   'video/webm;codecs=vp8',
-   'video/webm',
-   'video/mp4'
-  ];
-
-  const mimeType=types.find(type=>
-   MediaRecorder.isTypeSupported(type)
-  );
-
-  if(!mimeType){
-   throw new Error('Formato de video no compatible con este navegador.');
-  }
-
-  const chunks=[];
-
-  recorder=new MediaRecorder(stream,{mimeType});
-
-  const finished=new Promise((resolve,reject)=>{
-   recorder.ondataavailable=event=>{
-    if(event.data.size>0)chunks.push(event.data);
-   };
-
-   recorder.onerror=()=>{
-    reject(new Error('Error durante la grabación.'));
-   };
-
-   recorder.onstop=()=>{
-    resolve(new Blob(chunks,{type:recorder.mimeType}));
-   };
-  });
-
-  video.currentTime=0;
-  video.muted=true;
-
-  recorder.start(250);
-
-  const draw=()=>{
-   if(video.readyState>=2){
-    drawSticker(video);
-   }
-
-   if(!video.paused&&!video.ended){
-    requestAnimationFrame(draw);
-   }
-  };
-
-  await video.play();
+  video.pause();video.currentTime=start;await new Promise((resolve,reject)=>{const t=setTimeout(()=>reject(new Error('timeout')),8000);video.addEventListener('seeked',()=>{clearTimeout(t);resolve();},{once:true});});
   draw();
-
-  message('Creando tu sticker animado...');
-
+  const canvasStream=stage.captureStream(30), originalStream=video.captureStream();
+  const tracks=[...canvasStream.getVideoTracks(),...originalStream.getAudioTracks()];
+  let audioCtx=null,externalStream=null;
+  if(externalAudio){
+   audioCtx=new (window.AudioContext||window.webkitAudioContext)();
+   await audioCtx.resume();
+   const node=audioCtx.createMediaElementSource(externalAudio),dest=audioCtx.createMediaStreamDestination();
+   node.connect(dest);node.connect(audioCtx.destination);
+   externalStream=dest.stream;tracks.push(...externalStream.getAudioTracks());
+   externalAudio.currentTime=0;await externalAudio.play();
+  }
+  const stream=new MediaStream(tracks);
+  const mime=['video/webm;codecs=vp9,opus','video/webm;codecs=vp8,opus','video/webm'].find(t=>MediaRecorder.isTypeSupported(t));
+  if(!mime)throw new Error('Formato de video no compatible.');
+  const recorder=new MediaRecorder(stream,{mimeType:mime}),chunks=[];
+  recorder.ondataavailable=e=>{if(e.data.size)chunks.push(e.data);};
+  const finished=new Promise(resolve=>recorder.onstop=resolve);
+  recorder.start(250);await video.play();say('Exportando el fragmento… mantén esta página abierta.');
   await new Promise(resolve=>{
-   video.onended=resolve;
+   const check=()=>{draw();if(video.currentTime>=end||video.ended){video.pause();resolve();}else requestAnimationFrame(check);};check();
   });
-
-  recorder.stop();
-
-  const blob=await finished;
-
-  if(!blob.size){
-   throw new Error('El archivo generado está vacío.');
-  }
-
-  const url=URL.createObjectURL(blob);
-  const link=document.createElement('a');
-
-  const extension=mimeType.includes('mp4')?'mp4':'webm';
-
-  link.href=url;
-  link.download='mi-sticker-animado.'+extension;
-  link.click();
-
-  setTimeout(()=>URL.revokeObjectURL(url),5000);
-
-  message('¡Tu sticker animado está listo!');
-
- }catch(error){
-  if(recorder&&recorder.state!=='inactive'){
-   recorder.stop();
-  }
-
-  message(error.message||'No se pudo exportar el video.');
-
- }finally{
-  video.pause();
-
-  if(stream){
-   stream.getTracks().forEach(track=>track.stop());
-  }
-
-  if(audioContext){
-   await audioContext.close().catch(()=>{});
-  }
-
-  if(window.stickerAudio){
-   window.stickerAudio.pause();
-   window.stickerAudio=null;
-  }
-
-  button.disabled=false;
- }
+  recorder.stop();await finished;video.pause();if(externalAudio)externalAudio.pause();
+  const blob=new Blob(chunks,{type:mime});download(blob,'mi-sticker-video.webm');
+  canvasStream.getTracks().forEach(t=>t.stop());originalStream.getTracks().forEach(t=>t.stop());if(audioCtx)await audioCtx.close();
+  say('¡Video exportado! Se descargó en formato WebM con el audio disponible.');
+ }catch(err){video.pause();if(externalAudio)externalAudio.pause();say('No se pudo exportar en este navegador. Prueba Chrome actualizado o descarga el PNG.');}
 };
-
-document.getElementById('saveVideo').onclick=()=>{
- if(!mediaFile||!mediaFile.type.startsWith('video/')){
-  message('Selecciona primero un video.');
-  return;
- }
-
- const link=document.createElement('a');
- link.href=mediaUrl;
- link.download=mediaFile.name;
- link.click();
-
- message('Descargando video original.');
-};
+draw();
 </script>
 </body>
 </html>
